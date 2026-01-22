@@ -1,0 +1,45 @@
+                                 Work Report
+                     =============================================
+
+           **MCTFC (Maternal Child Tracking and Follow-up Campaign) System**
+
+Done Work Today
+-------------------------------
+-------------------------------
+Admin Dashboard System
+
+1. Call statistics (state-wise and daily)
+2. Agent performance and availability
+3. Form submission status
+4. Beneficiary tracking data
+
+Visual Components
+--------------------
+1. State-wise call distribution charts
+2. Agent working hour trends
+3. Form completion progress bars
+4. Monthly performance graphs
+
+Data Sources
+---------------
+1. agent_calling_status
+2. loggedin_summary
+3. form_data
+4. parse_*_data
+
+---
+
+2. Admin Module
+===========================
+
+1. User creation and modification
+2. Role assignment
+3. Account activation/deactivation
+4. Password reset and bulk user operations
+
+
+
+
+
+
+
