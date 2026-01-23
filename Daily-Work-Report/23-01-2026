@@ -1,8 +1,15 @@
-Master Section =>
-    ->form module
+Module Name
+
+Masters → Form Module
 ===========================
 1. Dynamic from add section According Tag
 (like- child,mother,Asha,ANM etc.)
 2. add Question according to section and set Question Order ,set section order and also edit,delete,update,setvalue
 3. Benificiary data fetching from api
+
+Masters → Form Section
+========================
+add new section according to benificiary data and also edit, delete, show data in form section
+
+
   
