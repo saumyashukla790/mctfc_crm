@@ -11,5 +11,26 @@ Masters → Form Section
 ========================
 add new section according to benificiary role and also edit, delete, show data in form section
 
+Masters -> Extract Report
+==========================
+intro this module:- When a user downloads a report with more than 20,000 records, the system automatically generates a reference number, 
+processes the report in the background, and directs the user to the "Reporting module" to retrieve it.
+
+ Queue Management (reports_queue_mgt.php):
+1: Inserts report request into report_queue table
+2: Generates reference number (Format: dmYHis + report_id)
+2: Shows user message:"Data more than 20000 will be provided in Reporting module.Kindly save the reference number to get the reports"
+
+Background Processing (excel_export.php):
+1: Fetches pending reports from report_queue
+2: Processes data in chunks (50,000 records per chunk)
+3: Generates Excel file and saves to folder
+4: Marks status as "COMPLETED"
+
+Report Retrieval (report_queue.php):
+1: User enters reference number
+2: System checks status
+3: If COMPLETED, download button is enabled
+
 
   
