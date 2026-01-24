@@ -4,10 +4,7 @@ Master Module
 - Module page: [answers.php](file:///var/www/html/MCTFC/answers.php#L22)
 - Use the search panel to filter by Tag/Question/Answer Type. The grid lists answers and supports edit/delete operations.
 - Validation rules are enforced server-side; required fields must be provided during add/edit.
-- Export options: use the grid’s export controls if present or capture required fields via filtered views. For dependencies, note that deletion is blocked when answers are mapped in actions or forms [answers.php](file:///var/www/html/MCTFC/answers.php#L57-L63).
-
-Deliverable:
-- CSV/XLSX of Answers for the reporting period with filters applied, or a snapshot of counts per tag/question.
+- Export options: use the grid’s export controls if present or capture required fields via filtered views. For dependencies, note that deletion is blocked when answers are mapped in actions or forms.
 
 ### 2) Attendance
 - Save handler: [save_attendance_report.php](file:///var/www/html/MCTFC/save_attendance_report.php)
