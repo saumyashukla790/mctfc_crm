@@ -20,9 +20,6 @@ Deliverable:
 - Many beneficiary KPIs are exposed via dedicated report pages (MH, FP, IM reports). Use the relevant module page to filter by period/state and export the grid.
 - For large datasets, export is queued via the reporting module: enqueue using [reports_queue_mgt.php](file:///var/www/html/MCTFC/reports_queue_mgt.php#L61-L68), then retrieve the file when `publish=1` (processed by [excel_export.php](file:///var/www/html/MCTFC/excel_export.php#L112-L116)).
 
-Deliverable:
-- XLSX of beneficiary metrics per state/month, with the reference number if a queued export was used.
-
 ### 4) Calling Rules
 - Action mapping and rule-related operations reside in set action/CSAT rule flows: [ajax_setAction.php](file:///var/www/html/MCTFC/ajax_setAction.php), [save_csat_rule.php](file:///var/www/html/MCTFC/save_csat_rule.php).
 - System callability master configs are under configs: [system_callability_master.php](file:///var/www/html/MCTFC/configs/system_callability_master.php).
