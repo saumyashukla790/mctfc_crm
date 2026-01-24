@@ -1,1 +1,23 @@
+Master Module
+===============
+1. Answers
+- Use the search panel to filter by Tag/Question/Answer Type. The grid lists answers and supports edit/delete operations.
+- Validation rules are enforced server-side; required fields must be provided during add/edit.
 
+2) Attendance
+- Records are inserted into attendance_data and aggregated into period tables like `loggedin_live_report and loggedin_summary 
+- For agent performance metrics, dashboard reads loggedin_summary
+
+
+3) Beneficiary
+- Data sources include monthly parse tables (mother/child/ANM) used across beneficiary reports, e.g., parse_mother_data, parse_child_data
+- Many beneficiary APIs are exposed via dedicated report pages (MH, FP, IM reports). Use the relevant module page to filter by state and export the grid.
+- For large datasets, export is queued via the reporting module
+
+4) Calling Rules
+- Action mapping and rule-related operations reside in set action/CSAT rule flows: [ajax_setAction.php]
+- System callability master configs are under configs
+
+5) Config Setting
+- Configuration management screens apply validation per field via ValidationInfo; server-side validation and form handling ensure integrity.
+- The specific module page for configuration (config_setting) should be used to view and export current settings.
