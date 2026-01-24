@@ -1,1 +1,40 @@
+Master Module
+===============
+1. Answers
+- Module page: [answers.php](file:///var/www/html/MCTFC/answers.php#L22)
+- Use the search panel to filter by Tag/Question/Answer Type. The grid lists answers and supports edit/delete operations.
+- Validation rules are enforced server-side; required fields must be provided during add/edit.
+- Export options: use the grid’s export controls if present or capture required fields via filtered views. For dependencies, note that deletion is blocked when answers are mapped in actions or forms [answers.php](file:///var/www/html/MCTFC/answers.php#L57-L63).
+
+Deliverable:
+- CSV/XLSX of Answers for the reporting period with filters applied, or a snapshot of counts per tag/question.
+
+### 2) Attendance
+- Save handler: [save_attendance_report.php](file:///var/www/html/MCTFC/save_attendance_report.php)
+- Records are inserted into `attendance_data` and aggregated into period tables like `loggedin_live_report_<YYYY_MM>` and `loggedin_summary_<YYYY_MM>` [save_attendance_report.php](file:///var/www/html/MCTFC/save_attendance_report.php#L46-L93).
+- For agent performance metrics, dashboard reads `loggedin_summary_<YYYY_MM>` [dashboard.php](file:///var/www/html/MCTFC/dashboard.php#L79-L101).
+
+Deliverable:
+- CSV/XLSX of working hours per agent for the month from `loggedin_summary_<YYYY_MM>`.
+- Include daily breakdowns if required from `loggedin_live_report_<YYYY_MM>`.
+
+### 3) Beneficiary
+- Data sources include monthly parse tables (mother/child/ANM) used across beneficiary reports, e.g., `parse_mother_data_<YYYY_MM>`, `parse_child_data_<YYYY_MM>` [dashboard.php](file:///var/www/html/MCTFC/dashboard.php#L186-L227).
+- Many beneficiary KPIs are exposed via dedicated report pages (MH, FP, IM reports). Use the relevant module page to filter by period/state and export the grid.
+- For large datasets, export is queued via the reporting module: enqueue using [reports_queue_mgt.php](file:///var/www/html/MCTFC/reports_queue_mgt.php#L61-L68), then retrieve the file when `publish=1` (processed by [excel_export.php](file:///var/www/html/MCTFC/excel_export.php#L112-L116)).
+
+Deliverable:
+- XLSX of beneficiary metrics per state/month, with the reference number if a queued export was used.
+
+### 4) Calling Rules
+- Action mapping and rule-related operations reside in set action/CSAT rule flows: [ajax_setAction.php](file:///var/www/html/MCTFC/ajax_setAction.php), [save_csat_rule.php](file:///var/www/html/MCTFC/save_csat_rule.php).
+- System callability master configs are under configs: [system_callability_master.php](file:///var/www/html/MCTFC/configs/system_callability_master.php).
+
+Deliverable:
+- Summary of active calling rules and mappings, including counts of actions per tag and any CSAT thresholds configured.
+- Provide configuration snapshots or exported tables where applicable.
+
+### 5) Config Setting
+- Configuration management screens apply validation per field via ValidationInfo; server-side validation and form handling ensure integrity [functions.php:ValidationFunction](file:///var/www/html/MCTFC/modules/FUNCTIONS/functions.php#L530-L557).
+- The specific module page for configuration (config_setting) should be used to view and export current settings.
 
